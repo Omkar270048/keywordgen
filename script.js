@@ -21,7 +21,7 @@ const INDUSTRIES = [
     { id: 'tel', icon: '📡', name: 'Telecom', niches: ['broadband provider', 'internet provider', 'fiber internet', 'VoIP services', 'CCTV system', 'networking solutions', 'data center'] },
     { id: 'misc', icon: '⭐', name: 'Others', niches: ['astrologer', 'NGO', 'pet services', 'photography studio', 'printing press', 'security guard agency', 'courier service', 'packers and movers', 'franchise consultant'] },
 ];
-
+  
 // ─── PATTERNS ────────────────────────────────────────────────────────────────
 const PATTERNS = [
     {
