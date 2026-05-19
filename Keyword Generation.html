@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AdKeyword Pro — India Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Unbounded:wght@400;600;800;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--s1:#111118;--s2:#18181f;--s3:#1f1f28;--s4:#26262f;
+  --b1:#2a2a38;--b2:#38384a;--b3:#4a4a60;
+  --lime:#c9ff47;--cyan:#47ffde;--pink:#ff47a0;--amber:#ffb547;--purple:#a447ff;
+  --text:#f0f0f8;--muted:#6b6b88;--muted2:#44445a;
+  --r:8px;--r2:12px;--r3:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;padding-bottom:6rem}
+/* HEADER */
+.hdr{background:var(--s1);border-bottom:1px solid var(--b1);padding:0 2rem;display:flex;align-items:stretch;position:sticky;top:0;z-index:200}
+.hdr-brand{display:flex;align-items:center;gap:14px;padding:1rem 0;border-right:1px solid var(--b1);padding-right:2rem;margin-right:2rem}
+.hdr-icon{width:38px;height:38px;background:var(--lime);border-radius:9px;display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.hdr-title{font-family:'Unbounded',sans-serif;font-size:13px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.hdr-title span{display:block;font-size:9px;font-weight:400;color:var(--muted);font-family:'Space Mono',monospace;margin-top:2px;letter-spacing:.05em}
+.hdr-stats{display:flex;align-items:center;gap:2rem;flex:1}
+.stat{display:flex;flex-direction:column;align-items:center;padding:.6rem 1rem}
+.stat-n{font-family:'Unbounded',sans-serif;font-size:1.5rem;font-weight:900;color:var(--lime);line-height:1}
+.stat-l{font-size:9px;font-family:'Space Mono',monospace;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.08em}
+.hdr-btn{margin-left:auto;display:flex;align-items:center}
+.gen-btn{background:var(--lime);color:#000;font-family:'Unbounded',sans-serif;font-size:11px;font-weight:800;padding:10px 20px;border:none;border-radius:var(--r);cursor:pointer;transition:opacity .15s,transform .1s;letter-spacing:.02em}
+.gen-btn:hover{opacity:.88}
+.gen-btn:active{transform:scale(.97)}
+
+/* MAIN LAYOUT */
+.layout{max-width:1200px;margin:0 auto;padding:1.5rem;display:grid;grid-template-columns:320px 1fr;gap:1.5rem;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+
+/* SIDEBAR */
+.sidebar{display:grid;gap:1rem;position:sticky;top:74px}
+.card{background:var(--s1);border:1px solid var(--b1);border-radius:var(--r2);padding:1.2rem}
+.card-title{font-size:9px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);display:flex;align-items:center;gap:7px;margin-bottom:1rem}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--lime);flex-shrink:0}
+
+/* INDUSTRY SELECTOR */
+.ind-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.ind-btn{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:7px 8px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s;text-align:left}
+.ind-btn:hover{border-color:var(--b2)}
+.ind-btn.on{border-color:var(--lime);background:#1c2a08}
+.ind-icon{font-size:15px;flex-shrink:0;line-height:1}
+.ind-name{font-size:10px;font-weight:600;line-height:1.2;color:var(--text)}
+.ind-btn.on .ind-name{color:var(--lime)}
+
+/* SUB-NICHE */
+.sub-wrap{margin-top:.8rem;display:none}
+.sub-wrap.show{display:block}
+.sub-title{font-size:9px;font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:.5rem}
+.sub-grid{display:flex;flex-wrap:wrap;gap:5px}
+.sub-pill{font-size:10px;font-family:'Space Mono',monospace;padding:3px 9px;border-radius:4px;border:1px solid var(--b1);background:none;color:var(--muted);cursor:pointer;transition:all .12s}
+.sub-pill:hover{border-color:var(--b2);color:var(--text)}
+.sub-pill.on{background:var(--lime);border-color:var(--lime);color:#000;font-weight:700}
+
+/* TAG INPUT */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:.9rem}
+.field:last-child{margin-bottom:0}
+label{font-size:10px;font-family:'Space Mono',monospace;color:var(--muted)}
+label em{color:var(--lime);font-style:normal;font-size:9px;margin-left:4px}
+.tag-wrap{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:6px;display:flex;flex-wrap:wrap;gap:4px;cursor:text;min-height:38px;transition:border-color .2s;align-items:center}
+.tag-wrap:focus-within{border-color:var(--lime)}
+.tag{font-size:10px;font-family:'Space Mono',monospace;padding:3px 8px;border-radius:4px;display:flex;align-items:center;gap:4px}
+.tag.g{background:#1c2a08;border:1px solid #3a5010;color:var(--lime)}
+.tag.b{background:#081c2a;border:1px solid #103a50;color:var(--cyan)}
+.tag.o{background:#2a1a08;border:1px solid #503410;color:var(--amber)}
+.tag.r{background:#2a0818;border:1px solid #501030;color:var(--pink)}
+.tag button{background:none;border:none;color:inherit;cursor:pointer;opacity:.5;font-size:13px;line-height:1}
+.tag button:hover{opacity:1}
+.ti{background:none;border:none;color:var(--text);font-family:'Space Mono',monospace;font-size:11px;outline:none;min-width:70px;flex:1;padding:2px 4px}
+select{width:100%;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);color:var(--text);font-family:'Space Mono',monospace;font-size:11px;padding:8px 10px;outline:none;transition:border-color .2s;-webkit-appearance:none}
+select:focus{border-color:var(--lime)}
+
+/* TOGGLE PILLS */
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px}
+.opt-pill{font-size:10px;font-family:'Space Mono',monospace;padding:3px 10px;border-radius:20px;border:1px solid var(--b1);background:none;color:var(--muted);cursor:pointer;transition:all .12s}
+.opt-pill:hover{border-color:var(--b2);color:var(--text)}
+.opt-pill.on{background:var(--lime);border-color:var(--lime);color:#000;font-weight:700}
+
+/* MAIN CONTENT */
+.main{display:grid;gap:1rem}
+
+/* PATTERN SELECTOR */
+.patt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:7px}
+.patt{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:10px 12px;cursor:pointer;display:flex;align-items:flex-start;gap:9px;transition:all .15s;user-select:none}
+.patt:hover{border-color:var(--b2)}
+.patt.on{border-color:var(--lime);background:#1a2808}
+.patt-cb{width:14px;height:14px;border:1px solid var(--b2);border-radius:3px;flex-shrink:0;margin-top:2px;display:grid;place-items:center;font-size:9px;transition:all .15s}
+.patt.on .patt-cb{background:var(--lime);border-color:var(--lime);color:#000}
+.patt-name{font-size:11px;font-weight:600;line-height:1.3;margin-bottom:2px}
+.patt-sub{font-size:9px;font-family:'Space Mono',monospace;color:var(--muted);line-height:1.4}
+
+/* NEGATIVES */
+.neg-section{margin-bottom:.9rem}
+.neg-section-title{font-size:10px;font-weight:600;color:var(--muted);margin-bottom:.5rem}
+.neg-grid{display:flex;flex-wrap:wrap;gap:5px}
+.neg-pill{font-size:10px;font-family:'Space Mono',monospace;padding:3px 9px;border-radius:4px;border:1px solid var(--b1);background:none;color:var(--muted);cursor:pointer;transition:all .12s}
+.neg-pill:hover{border-color:#501030}
+.neg-pill.on{background:#1a0508;border-color:#701020;color:var(--pink)}
+
+/* OUTPUT */
+.out-bar{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-bottom:1rem}
+.out-card{background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:.75rem 1rem}
+.out-n{font-family:'Unbounded',sans-serif;font-size:1.3rem;font-weight:900;color:var(--lime)}
+.out-l{font-size:9px;font-family:'Space Mono',monospace;color:var(--muted);margin-top:3px;text-transform:capitalize}
+
+.filter-bar{display:flex;gap:5px;flex-wrap:wrap;align-items:center;margin-bottom:.8rem}
+.fb{font-size:10px;font-family:'Space Mono',monospace;padding:4px 11px;border-radius:20px;border:1px solid var(--b1);background:none;color:var(--muted);cursor:pointer;transition:all .12s}
+.fb:hover{border-color:var(--b2)}
+.fb.on{background:var(--lime);color:#000;border-color:var(--lime);font-weight:700}
+.ksearch{margin-left:auto;background:var(--s2);border:1px solid var(--b1);border-radius:6px;color:var(--text);font-family:'Space Mono',monospace;font-size:11px;padding:5px 10px;outline:none;width:160px;transition:border-color .2s}
+.ksearch:focus{border-color:var(--lime)}
+
+.kw-list{display:grid;gap:3px;max-height:520px;overflow-y:auto;padding-right:4px}
+.kw-list::-webkit-scrollbar{width:3px}
+.kw-list::-webkit-scrollbar-thumb{background:var(--b2);border-radius:2px}
+.kw-row{display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--s2);border:1px solid transparent;border-radius:6px;transition:border-color .12s}
+.kw-row:hover{border-color:var(--b1)}
+.kw-cat{font-size:9px;font-family:'Space Mono',monospace;padding:2px 7px;border-radius:3px;flex-shrink:0;min-width:72px;text-align:center;font-weight:700}
+.kw-text{font-size:11px;font-family:'Space Mono',monospace;flex:1}
+.kw-match{font-size:9px;font-family:'Space Mono',monospace;flex-shrink:0;min-width:44px;text-align:right}
+.kw-cp{background:none;border:1px solid var(--b1);color:var(--muted);border-radius:4px;font-size:9px;padding:2px 6px;cursor:pointer;opacity:0;transition:opacity .12s;font-family:'Space Mono',monospace;flex-shrink:0}
+.kw-row:hover .kw-cp{opacity:1}
+.kw-cp:hover{color:var(--lime);border-color:var(--lime)}
+.kw-cp.ok{color:var(--cyan);border-color:var(--cyan);opacity:1}
+
+/* Category colors */
+.ci{background:#1a280a;color:#a0d44d}
+.ca{background:#0a1e30;color:#4dbdf2}
+.cp{background:#1e1030;color:#a080f2}
+.cau{background:#2a1808;color:#f29060}
+.cu{background:#2a0818;color:#f06090}
+.ct{background:#082a20;color:#40f0b0}
+.cc{background:#28280a;color:#f0d840}
+.cq{background:#1e1e1e;color:#666}
+.cb{background:#150a2a;color:#c080f0}
+
+.action-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:1rem}
+button.primary{background:var(--lime);color:#000;border:none;border-radius:var(--r);font-family:'Unbounded',sans-serif;font-size:11px;font-weight:800;padding:10px 20px;cursor:pointer;transition:opacity .15s,transform .1s;letter-spacing:.02em}
+button.primary:hover{opacity:.88}
+button.primary:active{transform:scale(.97)}
+button.secondary{background:var(--s2);color:var(--text);border:1px solid var(--b1);border-radius:var(--r);font-family:'Space Mono',monospace;font-size:10px;padding:9px 14px;cursor:pointer;transition:border-color .15s}
+button.secondary:hover{border-color:var(--muted)}
+
+.empty{text-align:center;padding:4rem;color:var(--muted);font-family:'Space Mono',monospace;font-size:11px}
+.tip{font-size:9px;font-family:'Space Mono',monospace;color:var(--muted2);margin-top:3px}
+.divider{height:1px;background:var(--b1);margin:.8rem 0}
+
+/* TABS */
+.tab-nav{display:flex;gap:3px;background:var(--s2);border:1px solid var(--b1);border-radius:var(--r);padding:3px}
+.tnav{flex:1;padding:7px 10px;border-radius:6px;border:none;background:none;color:var(--muted);font-family:'Space Mono',monospace;font-size:10px;cursor:pointer;transition:all .12s}
+.tnav.on{background:var(--lime);color:#000;font-weight:700}
+.tpanel{display:none}
+.tpanel.on{display:block}
+
+/* SECTION LABELS */
+.slabel{font-size:10px;font-weight:600;color:var(--text);margin:.8rem 0 .4rem}
+
+.neg-final{display:flex;flex-wrap:wrap;gap:4px}
+.neg-out-pill{font-size:10px;font-family:'Space Mono',monospace;padding:3px 9px;border-radius:4px;background:#1a0508;border:1px solid #701020;color:var(--pink)}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-icon">⚡</div>
+    <div class="hdr-title">AdKeyword Pro<span>India Ad Campaign Engine v3</span></div>
+  </div>
+  <div class="hdr-stats">
+    <div class="stat"><div class="stat-n" id="hTotal">0</div><div class="stat-l">Keywords</div></div>
+    <div class="stat"><div class="stat-n" id="hPatterns">0</div><div class="stat-l">Patterns</div></div>
+    <div class="stat"><div class="stat-n" id="hNeg">0</div><div class="stat-l">Negatives</div></div>
+    <div class="stat"><div class="stat-n" id="hIndustry">—</div><div class="stat-l">Industry</div></div>
+  </div>
+  <div class="hdr-btn">
+    <button class="gen-btn" onclick="generate()">⚡ GENERATE</button>
+  </div>
+</div>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- STEP 1: INDUSTRY -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Step 1 — Industry</div>
+      <div class="ind-grid" id="indGrid"></div>
+      <div class="sub-wrap" id="subWrap">
+        <div class="divider"></div>
+        <div class="sub-title">Sub-niche (pick relevant)</div>
+        <div class="sub-grid" id="subGrid"></div>
+      </div>
+    </div>
+
+    <!-- STEP 2: TARGETING -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Step 2 — Core Inputs</div>
+      <div class="field">
+        <label>Locations <em>required</em></label>
+        <div class="tag-wrap" id="w-loc"><input class="ti" id="i-loc" placeholder="Delhi, near me…"></div>
+        <div class="tip">City, area, pin code, or "near me"</div>
+      </div>
+      <div class="field">
+        <label>Brand name <em>optional</em></label>
+        <div class="tag-wrap" id="w-brand"><input class="ti" id="i-brand" placeholder="Your brand…"></div>
+      </div>
+      <div class="field">
+        <label>Competitor names <em>optional</em></label>
+        <div class="tag-wrap" id="w-comp"><input class="ti" id="i-comp" placeholder="Competitor…"></div>
+      </div>
+    </div>
+
+    <!-- STEP 3: AUDIENCE -->
+    <div class="card">
+      <div class="card-title"><span class="dot"></span>Step 3 — Audience Signals</div>
+
+      <div class="field">
+        <label>Price range</label>
+        <div class="pill-row" id="price-p">
+          <button class="opt-pill" data-v="budget">Budget</button>
+          <button class="opt-pill" data-v="affordable">Affordable</button>
+          <button class="opt-pill" data-v="cheap">Cheap</button>
+          <button class="opt-pill" data-v="low cost">Low Cost</button>
+          <button class="opt-pill" data-v="premium">Premium</button>
+          <button class="opt-pill" data-v="luxury">Luxury</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Customer type</label>
+        <div class="pill-row" id="cust-p">
+          <button class="opt-pill" data-v="for homeowners">Homeowners</button>
+          <button class="opt-pill" data-v="for small business">Small Biz</button>
+          <button class="opt-pill" data-v="for startups">Startups</button>
+          <button class="opt-pill" data-v="for families">Families</button>
+          <button class="opt-pill" data-v="for students">Students</button>
+          <button class="opt-pill" data-v="for corporates">Corporates</button>
+          <button class="opt-pill" data-v="for women">Women</button>
+          <button class="opt-pill" data-v="for NRI">NRI</button>
+          <button class="opt-pill" data-v="for seniors">Seniors</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Urgency</label>
+        <div class="pill-row" id="urg-p">
+          <button class="opt-pill" data-v="same day">Same Day</button>
+          <button class="opt-pill" data-v="emergency">Emergency</button>
+          <button class="opt-pill" data-v="24/7">24/7</button>
+          <button class="opt-pill" data-v="today">Today</button>
+          <button class="opt-pill" data-v="open now">Open Now</button>
+          <button class="opt-pill" data-v="instant">Instant</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Delivery mode</label>
+        <div class="pill-row" id="mode-p">
+          <button class="opt-pill" data-v="online">Online</button>
+          <button class="opt-pill" data-v="at home">At Home</button>
+          <button class="opt-pill" data-v="doorstep">Doorstep</button>
+          <button class="opt-pill" data-v="virtual">Virtual</button>
+          <button class="opt-pill" data-v="on-site">On-site</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Language / demographic</label>
+        <div class="pill-row" id="lang-p">
+          <button class="opt-pill" data-v="hindi speaking">Hindi</button>
+          <button class="opt-pill" data-v="english medium">English</button>
+          <button class="opt-pill" data-v="NRI">NRI</button>
+          <button class="opt-pill" data-v="local">Local</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Custom modifiers <em>optional</em></label>
+        <div class="tag-wrap" id="w-custom"><input class="ti" id="i-custom" placeholder="ISO certified, eco-friendly…"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <div class="tab-nav">
+      <button class="tnav on" onclick="showTab('t-patterns',this)">② Patterns</button>
+      <button class="tnav" onclick="showTab('t-negatives',this)">③ Negatives</button>
+      <button class="tnav" onclick="showTab('t-output',this)">④ Output</button>
+    </div>
+
+    <!-- PATTERNS TAB -->
+    <div class="tpanel on" id="t-patterns">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Keyword patterns</div>
+        <div class="patt-grid" id="pattGrid"></div>
+        <div style="display:flex;gap:8px;margin-top:1rem">
+          <button class="secondary" onclick="selAll()">Select all</button>
+          <button class="secondary" onclick="selNone()">Clear all</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Match types</div>
+        <div class="pill-row" id="match-p">
+          <button class="opt-pill on" data-v="broad">Broad</button>
+          <button class="opt-pill on" data-v="phrase">"Phrase"</button>
+          <button class="opt-pill on" data-v="exact">[Exact]</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEGATIVES TAB -->
+    <div class="tpanel" id="t-negatives">
+      <div class="card">
+        <div class="card-title"><span class="dot"></span>Negative keyword presets</div>
+
+        <div class="neg-section">
+          <div class="neg-section-title">Job / Hiring intent</div>
+          <div class="neg-grid" id="neg-jobs"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="neg-section">
+          <div class="neg-section-title">DIY / How-to / Informational</div>
+          <div class="neg-grid" id="neg-diy"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="neg-section">
+          <div class="neg-section-title">Free / No cost</div>
+          <div class="neg-grid" id="neg-free"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="neg-section">
+          <div class="neg-section-title">Education / Training</div>
+          <div class="neg-grid" id="neg-edu"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="neg-section">
+          <div class="neg-section-title">Irrelevant / Research intent</div>
+          <div class="neg-grid" id="neg-misc"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="slabel">Custom negative keywords</div>
+        <div class="tag-wrap" id="w-neg" style="margin-top:4px"><input class="ti" id="i-neg" placeholder="-keyword… Enter to add"></div>
+        <div class="neg-final" id="neg-custom-out" style="margin-top:.6rem"></div>
+      </div>
+    </div>
+
+    <!-- OUTPUT TAB -->
+    <div class="tpanel" id="t-output">
+      <div id="out-empty" class="card">
+        <div class="empty">⚡ Select an industry, add locations, then click GENERATE</div>
+      </div>
+      <div id="out-main" style="display:none">
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Summary</div>
+          <div class="out-bar" id="sumBar"></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Keywords <span id="visCount" style="margin-left:auto;font-size:10px;font-family:'Space Mono',monospace;color:var(--muted)"></span></div>
+          <div class="filter-bar" id="filterBar"></div>
+          <div class="kw-list" id="kwList"></div>
+          <div class="action-row">
+            <button class="primary" onclick="copyAll()">Copy visible</button>
+            <button class="secondary" onclick="exportCSV()">Export CSV</button>
+            <button class="secondary" onclick="exportTxt()">Export .txt</button>
+            <button class="secondary" onclick="copyNeg()">Copy negatives</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>Active negatives</div>
+          <div class="neg-final" id="negFinalOut"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ─── INDUSTRY DATA ───────────────────────────────────────────────────────────
+const INDUSTRIES = [
+  {id:'edu',icon:'📚',name:'Education',niches:['school','coaching center','IIT JEE coaching','NEET coaching','UPSC coaching','SSC coaching','banking exam coaching','spoken english class','computer course','digital marketing course','AWS training','DevOps training','online course','study abroad consultancy','college','university']},
+  {id:'re',icon:'🏠',name:'Real Estate',niches:['flat','apartment','villa','plot','commercial property','office space','warehouse','builder','property dealer','luxury home','rental property','PG hostel','interior designer']},
+  {id:'hc',icon:'🏥',name:'Healthcare',niches:['hospital','dental clinic','skin clinic','hair transplant clinic','IVF center','eye hospital','diagnostic center','physiotherapy clinic','ayurveda clinic','homeopathy clinic','pharmacy','weight loss clinic','mental health clinic','veterinary clinic']},
+  {id:'it',icon:'💻',name:'IT Services',niches:['web development agency','app development company','software development company','cloud services','AWS consulting','Azure consulting','DevOps services','cybersecurity company','SEO agency','digital marketing agency','PPC agency','UI UX design agency','graphic design agency','ERP implementation','CRM software','SaaS company']},
+  {id:'ec',icon:'🛒',name:'E-commerce',niches:['fashion store','electronics store','mobile store','laptop store','grocery store','furniture store','home decor store','kitchen appliances','jewellery store','beauty products','footwear store','pet products','baby products']},
+  {id:'fin',icon:'💰',name:'Finance',niches:['personal loan','home loan','business loan','credit card','insurance agent','CA services','GST consultant','tax consultant','investment advisor','mutual fund advisor','stock market advisor','trading academy','accounting services']},
+  {id:'tr',icon:'✈️',name:'Travel',niches:['tour package','hotel','resort','flight booking','cab service','visa service','honeymoon package','adventure tour','religious tour','travel agency','holiday package']},
+  {id:'hs',icon:'🔧',name:'Home Services',niches:['plumber','electrician','AC repair','home cleaning','pest control','RO service','painting contractor','carpenter','CCTV installation','home renovation','interior designer']},
+  {id:'auto',icon:'🚗',name:'Automobile',niches:['car dealer','bike dealer','used car dealer','car service center','car repair shop','bike service','tyre shop','auto parts','electric vehicle dealer','driving school','car rental']},
+  {id:'beau',icon:'💅',name:'Beauty & Salon',niches:['salon','spa','makeup artist','bridal makeup artist','nail studio','hair salon','skincare clinic','cosmetic clinic','tattoo studio']},
+  {id:'leg',icon:'⚖️',name:'Legal',niches:['lawyer','divorce lawyer','criminal lawyer','property lawyer','corporate lawyer','trademark attorney','company registration consultant','legal consultant','documentation services']},
+  {id:'mfg',icon:'🏭',name:'Manufacturing',niches:['steel manufacturer','cement supplier','plastic manufacturer','textile manufacturer','packaging manufacturer','machinery supplier','electronics manufacturer','chemical supplier','furniture manufacturer','industrial equipment']},
+  {id:'rec',icon:'👥',name:'Recruitment',niches:['job consultancy','staffing agency','HR services','placement agency','overseas jobs consultancy','IT recruitment','BPO recruitment','executive search']},
+  {id:'food',icon:'🍽️',name:'Food',niches:['restaurant','cafe','bakery','catering service','cloud kitchen','fast food','fine dining','sweet shop','pizza restaurant','tiffin service']},
+  {id:'ev',icon:'🎉',name:'Events',niches:['wedding planner','event management company','photographer','videographer','banquet hall','DJ service','decoration service','catering service','birthday party planner']},
+  {id:'fit',icon:'💪',name:'Fitness',niches:['gym','yoga class','zumba class','personal trainer','weight loss center','sports academy','cricket academy','swimming class','martial arts academy']},
+  {id:'con',icon:'🏗️',name:'Construction',niches:['builder','contractor','architecture firm','civil contractor','waterproofing service','tiles supplier','roofing contractor','modular kitchen','false ceiling contractor']},
+  {id:'b2b',icon:'🤝',name:'B2B',niches:['wholesale supplier','distributor','product supplier','exporter','importer','packaging supplier','logistics company','industrial supplies','corporate services']},
+  {id:'tel',icon:'📡',name:'Telecom',niches:['broadband provider','internet provider','fiber internet','VoIP services','CCTV system','networking solutions','data center']},
+  {id:'misc',icon:'⭐',name:'Others',niches:['astrologer','NGO','pet services','photography studio','printing press','security guard agency','courier service','packers and movers','franchise consultant']},
+];
+
+// ─── PATTERNS ────────────────────────────────────────────────────────────────
+const PATTERNS = [
+  {id:'p_intent',name:'Intent + Location',sub:'best/top/trusted [niche] in [city]',
+    gen(N,L){const m=['best','top','trusted','professional','certified','reliable','expert','quality','local','affordable'];return cx(N,L,(n,l)=>m.map(x=>K(`${x} ${n} in ${l}`,'intent')));} },
+  {id:'p_nearme',name:'"Near Me" Variants',sub:'[modifier] [niche] near me',
+    gen(N){const m=['best','top','trusted','affordable','certified','24/7','emergency','open now','professional','nearest'];const o=[];N.forEach(n=>{o.push(K(`${n} near me`,'intent'));m.forEach(x=>o.push(K(`${x} ${n} near me`,'intent')));});return o;} },
+  {id:'p_action',name:'Action + Location',sub:'hire/book/call [niche] in [city]',
+    gen(N,L){const v=['hire','find','get','book','call','contact','consult','schedule','visit'];return cx(N,L,(n,l)=>v.map(x=>K(`${x} ${n} in ${l}`,'action')));} },
+  {id:'p_price',name:'Price / Cost Signals',sub:'[niche] price/rates/quotes in [city]',
+    gen(N,L,S){const t=['cost','price','rates','quotes','packages','charges','fees','free estimate','free consultation'];const o=cx(N,L,(n,l)=>t.map(x=>K(`${n} ${x} in ${l}`,'price')));S.prices.forEach(p=>cx(N,L,(n,l)=>{o.push(K(`${p} ${n} in ${l}`,'price'));}));return o;} },
+  {id:'p_audience',name:'Audience Targeted',sub:'[niche] for [homeowners / families…]',
+    gen(N,L,S){const a=[...S.custs];if(!a.length)return[];const o=[];a.forEach(x=>N.forEach(n=>{o.push(K(`${n} ${x}`,'audience'));L.forEach(l=>{o.push(K(`${n} ${x} in ${l}`,'audience'));o.push(K(`best ${n} ${x} in ${l}`,'audience'));});  }));return o;} },
+  {id:'p_urgency',name:'Urgency / Timing',sub:'emergency/same-day/24-7 [niche]',
+    gen(N,L,S){const u=S.urgs.length?S.urgs:['same day','emergency','24/7','open now'];const o=[];u.forEach(x=>cx(N,L,(n,l)=>{o.push(K(`${x} ${n} in ${l}`,'urgency'));o.push(K(`${n} available ${x} in ${l}`,'urgency'));}));return o;} },
+  {id:'p_mode',name:'Delivery Mode',sub:'online/home visit/doorstep [niche]',
+    gen(N,L,S){if(!S.modes.length)return[];return cx(N,L,(n,l)=>S.modes.map(x=>K(`${x} ${n} in ${l}`,'action')));} },
+  {id:'p_trust',name:'Trust & Social Proof',sub:'top-rated/5-star/licensed [niche]',
+    gen(N,L){const t=['top-rated','5 star','highly rated','licensed','insured','certified','award winning','verified','recommended','government approved','ISO certified'];return cx(N,L,(n,l)=>[...t.map(x=>K(`${x} ${n} in ${l}`,'trust')),K(`${n} reviews in ${l}`,'trust'),K(`best rated ${n} in ${l}`,'trust')]);} },
+  {id:'p_lang',name:'Language / Demo',sub:'hindi/NRI/local [niche]',
+    gen(N,L,S){if(!S.langs.length)return[];return cx(N,L,(n,l)=>S.langs.map(x=>K(`${x} ${n} in ${l}`,'audience')));} },
+  {id:'p_branded',name:'Branded Keywords',sub:'[brand] [niche] official/contact',
+    gen(N,L,S){if(!S.brands.length)return[];const o=[];S.brands.forEach(b=>N.forEach(n=>{o.push(K(`${b} ${n}`,'intent'));o.push(K(`${b} official ${n}`,'intent'));o.push(K(`contact ${b}`,'intent'));L.forEach(l=>o.push(K(`${b} ${n} in ${l}`,'intent')));  }));return o;} },
+  {id:'p_competitor',name:'Competitor Targeting',sub:'[competitor] vs / alternative',
+    gen(N,L,S){if(!S.comps.length)return[];const o=[];S.comps.forEach(c=>N.forEach(n=>{o.push(K(`${c} alternative`,'comparison'));o.push(K(`better than ${c}`,'comparison'));o.push(K(`${c} vs ${S.brands[0]||n}`,'comparison'));o.push(K(`${c} competitor`,'comparison'));L.forEach(l=>o.push(K(`${c} alternative in ${l}`,'comparison')));  }));return o;} },
+  {id:'p_comparison',name:'Generic Comparison',sub:'compare / top companies / best options',
+    gen(N,L){const o=[];N.forEach(n=>{o.push(K(`best ${n} alternatives`,'comparison'));o.push(K(`compare ${n} services`,'comparison'));o.push(K(`top ${n} companies`,'comparison'));o.push(K(`which ${n} is best`,'comparison'));L.forEach(l=>{o.push(K(`best ${n} options in ${l}`,'comparison'));o.push(K(`top ${n} in ${l}`,'comparison'));});  });return o;} },
+  {id:'p_question',name:'Question-Based (ToFu)',sub:'how to / what does / when to hire',
+    gen(N,L){const o=[];N.forEach(n=>{o.push(K(`how to find a good ${n}`,'question'));o.push(K(`how to hire a ${n}`,'question'));o.push(K(`what does a ${n} cost`,'question'));o.push(K(`which ${n} is best`,'question'));o.push(K(`when to hire a ${n}`,'question'));o.push(K(`how much does a ${n} charge`,'question'));L.forEach(l=>{o.push(K(`how to find a ${n} in ${l}`,'question'));o.push(K(`best ${n} to hire in ${l}`,'question'));});  });return o;} },
+  {id:'p_custom',name:'Custom Modifiers',sub:'[your modifier] + [niche]',
+    gen(N,L,S){if(!S.customs.length)return[];return cx(N,L,(n,l)=>S.customs.map(x=>K(`${x} ${n} in ${l}`,'intent')));} },
+  {id:'p_branded_loc',name:'Brand + Location',sub:'[brand] in [city] / [brand] [city] branch',
+    gen(N,L,S){if(!S.brands.length)return[];const o=[];S.brands.forEach(b=>L.forEach(l=>{o.push(K(`${b} in ${l}`,'intent'));o.push(K(`${b} ${l} branch`,'intent'));o.push(K(`${b} ${l} address`,'intent'));o.push(K(`${b} ${l} contact`,'intent')); }));return o;} },
+];
+
+// ─── NEGATIVES ───────────────────────────────────────────────────────────────
+const NEG_PRESETS = {
+  jobs:['jobs','vacancy','hiring','salary','career','work from home','job opening','apprenticeship','internship','part time job','full time job','employment','job portal','naukri','fresher jobs'],
+  diy:['DIY','how to','do it yourself','tutorial','guide','tips','step by step','self','manual','yourself','make at home'],
+  free:['free','no cost','gratis','open source','freeware','free download','at no charge','unpaid'],
+  edu:['course','training','certification','exam','degree','diploma','school admission','coaching classes','study material','learn','study','notes','syllabus'],
+  misc:['wikipedia','reddit','definition','meaning','history','what is','review blog','forum','quora','youtube','news','comparison article','wiki','vs article'],
+};
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const S = {
+  activeInd:null,activeNiches:[],
+  locs:[],brands:[],comps:[],customs:[],
+  prices:[],custs:[],urgs:[],modes:[],langs:[],
+  negs:new Set(),customNegs:[],
+  matchTypes:new Set(['broad','phrase','exact']),
+  patterns:new Set(),
+  keywords:[],
+};
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function cx(a,b,fn){const o=[];a.forEach(x=>b.forEach(y=>{const r=fn(x,y);if(Array.isArray(r))o.push(...r);else if(r)o.push(r);}));return o;}
+function K(text,cat){return{kw:text.trim().toLowerCase(),cat};}
+
+// ─── INIT INDUSTRY GRID ──────────────────────────────────────────────────────
+function buildIndustryGrid(){
+  const g=document.getElementById('indGrid');
+  INDUSTRIES.forEach(ind=>{
+    const d=document.createElement('button');
+    d.className='ind-btn';
+    d.dataset.id=ind.id;
+    d.innerHTML=`<span class="ind-icon">${ind.icon}</span><span class="ind-name">${ind.name}</span>`;
+    d.addEventListener('click',()=>selectIndustry(ind.id));
+    g.appendChild(d);
+  });
+}
+
+function selectIndustry(id){
+  S.activeInd=id;
+  S.activeNiches=[];
+  document.querySelectorAll('.ind-btn').forEach(b=>{b.classList.toggle('on',b.dataset.id===id);});
+  const ind=INDUSTRIES.find(i=>i.id===id);
+  document.getElementById('hIndustry').textContent=ind.name;
+  buildSubGrid(ind);
+}
+
+function buildSubGrid(ind){
+  const wrap=document.getElementById('subWrap');
+  const g=document.getElementById('subGrid');
+  g.innerHTML='';
+  wrap.classList.add('show');
+  ind.niches.forEach(n=>{
+    const p=document.createElement('button');
+    p.className='sub-pill';
+    p.textContent=n;
+    p.addEventListener('click',()=>{
+      if(S.activeNiches.includes(n)){S.activeNiches.splice(S.activeNiches.indexOf(n),1);p.classList.remove('on');}
+      else{S.activeNiches.push(n);p.classList.add('on');}
+    });
+    g.appendChild(p);
+  });
+}
+
+// ─── TAG INPUTS ──────────────────────────────────────────────────────────────
+const arrMap={};
+function makeTag(wId,iId,arr,cls){
+  const wrap=document.getElementById(wId);
+  const inp=document.getElementById(iId);
+  function add(v){const c=v.trim().replace(/,$/,'').replace(/^-/,'').toLowerCase();if(c&&!arr.includes(c)){arr.push(c);render();}}
+  function render(){wrap.querySelectorAll('.tag').forEach(p=>p.remove());arr.forEach((t,i)=>{const p=document.createElement('span');p.className=`tag ${cls}`;p.innerHTML=`${t}<button onclick="rmT('${wId}',${i})">×</button>`;wrap.insertBefore(p,inp);});}
+  inp.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===',')&&inp.value.trim()){e.preventDefault();add(inp.value);inp.value='';}if(e.key==='Backspace'&&!inp.value&&arr.length){arr.pop();render();}});
+  inp.addEventListener('blur',()=>{if(inp.value.trim()){add(inp.value);inp.value='';}});
+  wrap.addEventListener('click',e=>{if(e.target===wrap||e.target===wrap.parentElement)inp.focus();});
+  arrMap[wId]=[arr,render];
+}
+window.rmT=function(wId,i){const[arr,fn]=arrMap[wId];arr.splice(i,1);fn();};
+
+// ─── PILL GROUPS ─────────────────────────────────────────────────────────────
+function pillGroup(id,arr){
+  document.getElementById(id).querySelectorAll('.opt-pill').forEach(btn=>{
+    btn.addEventListener('click',()=>{const v=btn.dataset.v;if(arr.includes(v)){arr.splice(arr.indexOf(v),1);btn.classList.remove('on');}else{arr.push(v);btn.classList.add('on');}});
+  });
+}
+
+// ─── PATTERNS GRID ───────────────────────────────────────────────────────────
+function buildPatterns(){
+  const g=document.getElementById('pattGrid');
+  g.innerHTML='';
+  PATTERNS.forEach(p=>{
+    S.patterns.add(p.id);
+    const d=document.createElement('div');
+    d.className='patt on';
+    d.dataset.id=p.id;
+    d.innerHTML=`<div class="patt-cb">✓</div><div><div class="patt-name">${p.name}</div><div class="patt-sub">${p.sub}</div></div>`;
+    d.addEventListener('click',()=>{
+      if(S.patterns.has(p.id)){S.patterns.delete(p.id);d.classList.remove('on');d.querySelector('.patt-cb').textContent='';}
+      else{S.patterns.add(p.id);d.classList.add('on');d.querySelector('.patt-cb').textContent='✓';}
+      document.getElementById('hPatterns').textContent=S.patterns.size;
+    });
+    g.appendChild(d);
+  });
+  document.getElementById('hPatterns').textContent=S.patterns.size;
+}
+window.selAll=()=>{PATTERNS.forEach(p=>S.patterns.add(p.id));buildPatterns();};
+window.selNone=()=>{S.patterns.clear();document.querySelectorAll('.patt').forEach(d=>{d.classList.remove('on');d.querySelector('.patt-cb').textContent='';});document.getElementById('hPatterns').textContent=0;};
+
+// ─── NEGATIVES GRID ──────────────────────────────────────────────────────────
+const customNegArr=[];
+function buildNegGrid(){
+  Object.entries(NEG_PRESETS).forEach(([key,words])=>{
+    const g=document.getElementById(`neg-${key}`);
+    words.forEach(w=>{
+      const p=document.createElement('button');
+      p.className='neg-pill';
+      p.textContent=`-${w}`;
+      p.addEventListener('click',()=>{
+        if(S.negs.has(w)){S.negs.delete(w);p.classList.remove('on');}
+        else{S.negs.add(w);p.classList.add('on');}
+        updNeg();
+      });
+      g.appendChild(p);
+    });
+  });
+  // custom
+  const wrap=document.getElementById('w-neg');
+  const inp=document.getElementById('i-neg');
+  function renderCN(){
+    document.getElementById('neg-custom-out').innerHTML=customNegArr.map((t,i)=>`<span class="neg-out-pill">-${t}<button style="background:none;border:none;color:inherit;cursor:pointer;margin-left:4px;opacity:.6" onclick="rmCN(${i})">×</button></span>`).join('');
+    S.customNegs=[...customNegArr];updNeg();
+  }
+  window.rmCN=function(i){customNegArr.splice(i,1);renderCN();};
+  inp.addEventListener('keydown',e=>{
+    if((e.key==='Enter'||e.key===',')&&inp.value.trim()){e.preventDefault();const v=inp.value.trim().replace(/^-/,'').toLowerCase();if(!customNegArr.includes(v)){customNegArr.push(v);renderCN();}inp.value='';}
+    if(e.key==='Backspace'&&!inp.value&&customNegArr.length){customNegArr.pop();renderCN();}
+  });
+  inp.addEventListener('blur',()=>{if(inp.value.trim()){const v=inp.value.trim().replace(/^-/,'').toLowerCase();if(!customNegArr.includes(v)){customNegArr.push(v);renderCN();}inp.value='';}});
+  wrap.addEventListener('click',e=>{if(e.target===wrap)inp.focus();});
+}
+function updNeg(){document.getElementById('hNeg').textContent=[...S.negs].length+customNegArr.length;}
+
+// ─── TABS ────────────────────────────────────────────────────────────────────
+window.showTab=function(id,btn){
+  document.querySelectorAll('.tpanel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tnav').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(btn)btn.classList.add('on');
+};
+
+// ─── GENERATE ────────────────────────────────────────────────────────────────
+window.generate=function(){
+  // flush tag inputs
+  [['i-loc',S.locs,'w-loc'],['i-brand',S.brands,'w-brand'],['i-comp',S.comps,'w-comp'],['i-custom',S.customs,'w-custom']].forEach(([iId,arr,wId])=>{
+    const el=document.getElementById(iId);
+    if(el&&el.value.trim()){const v=el.value.trim().toLowerCase();if(!arr.includes(v))arr.push(v);el.value='';if(arrMap[wId])arrMap[wId][1]();}
+  });
+
+  if(!S.activeInd){alert('Please select an industry first.');return;}
+  if(!S.activeNiches.length){alert('Please select at least one sub-niche.');return;}
+  if(!S.locs.length){alert('Please add at least one location.');return;}
+  if(!S.matchTypes.size){alert('Select at least one match type.');return;}
+
+  const N=S.activeNiches;
+  const L=S.locs;
+  const raw=[];const seen=new Set();
+
+  PATTERNS.forEach(p=>{
+    if(!S.patterns.has(p.id))return;
+    try{
+      p.gen(N,L,S).forEach(k=>{if(!seen.has(k.kw)){seen.add(k.kw);raw.push(k);}});
+    }catch(e){console.error(p.id,e);}
+  });
+
+  // apply match types
+  const out=[];
+  raw.forEach(k=>{
+    if(S.matchTypes.has('broad'))  out.push({...k,formatted:k.kw,match:'broad'});
+    if(S.matchTypes.has('phrase')) out.push({...k,formatted:`"${k.kw}"`,match:'phrase'});
+    if(S.matchTypes.has('exact'))  out.push({...k,formatted:`[${k.kw}]`,match:'exact'});
+  });
+  S.keywords=out;
+  document.getElementById('hTotal').textContent=out.length;
+
+  renderOutput();
+  showTab('t-output',document.querySelectorAll('.tnav')[2]);
+};
+
+// ─── RENDER OUTPUT ───────────────────────────────────────────────────────────
+const CAT_CLS={intent:'ci',action:'ca',price:'cp',audience:'cau',urgency:'cu',trust:'ct',comparison:'cc',question:'cq',branded:'cb'};
+const MATCH_COLOR={broad:'var(--muted)',phrase:'var(--cyan)',exact:'var(--amber)'};
+let curCat='all',curSearch='';
+
+function renderOutput(){
+  document.getElementById('out-empty').style.display='none';
+  document.getElementById('out-main').style.display='block';
+
+  const cats={};
+  S.keywords.forEach(k=>{cats[k.cat]=(cats[k.cat]||0)+1;});
+
+  const sb=document.getElementById('sumBar');
+  sb.innerHTML=`<div class="out-card"><div class="out-n">${S.keywords.length}</div><div class="out-l">Total</div></div>`;
+  Object.entries(cats).forEach(([c,n])=>sb.innerHTML+=`<div class="out-card"><div class="out-n">${n}</div><div class="out-l">${c}</div></div>`);
+
+  const fb=document.getElementById('filterBar');
+  fb.innerHTML='';
+  ['all',...Object.keys(cats)].forEach(c=>{
+    const b=document.createElement('button');
+    b.className=`fb${c===curCat?' on':''}`;
+    b.textContent=c==='all'?'All':c;
+    b.onclick=()=>{curCat=c;document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderList();};
+    fb.appendChild(b);
+  });
+  const sr=document.createElement('input');
+  sr.className='ksearch';sr.placeholder='Search…';sr.value=curSearch;
+  sr.oninput=()=>{curSearch=sr.value.toLowerCase();renderList();};
+  fb.appendChild(sr);
+
+  renderList();
+  renderNegOut();
+}
+
+function renderList(){
+  const list=S.keywords.filter(k=>(curCat==='all'||k.cat===curCat)&&(!curSearch||k.formatted.includes(curSearch)||k.kw.includes(curSearch)));
+  document.getElementById('visCount').textContent=`${list.length} shown`;
+  const c=document.getElementById('kwList');
+  if(!list.length){c.innerHTML='<div class="empty">No keywords match.</div>';return;}
+  c.innerHTML=list.map(k=>`<div class="kw-row">
+    <span class="kw-cat ${CAT_CLS[k.cat]||'cq'}">${k.cat}</span>
+    <span class="kw-text">${k.formatted}</span>
+    <span class="kw-match" style="color:${MATCH_COLOR[k.match]||'var(--muted)'}">${k.match}</span>
+    <button class="kw-cp" onclick="cpSingle(this,'${k.formatted.replace(/'/g,"\\'").replace(/"/g,'&quot;')}')">copy</button>
+  </div>`).join('');
+}
+
+function renderNegOut(){
+  const all=[...S.negs,...(S.customNegs||[])];
+  document.getElementById('negFinalOut').innerHTML=all.length
+    ?all.map(n=>`<span class="neg-out-pill">-${n}</span>`).join('')
+    :'<span style="font-size:10px;color:var(--muted);font-family:\'Space Mono\',monospace">None selected.</span>';
+}
+
+// ─── COPY / EXPORT ───────────────────────────────────────────────────────────
+window.cpSingle=function(btn,text){navigator.clipboard.writeText(text);btn.textContent='✓';btn.classList.add('ok');setTimeout(()=>{btn.textContent='copy';btn.classList.remove('ok');},1200);};
+window.copyAll=function(){
+  const sr=document.querySelector('.ksearch');const search=sr?sr.value.toLowerCase():'';
+  const list=S.keywords.filter(k=>(curCat==='all'||k.cat===curCat)&&(!search||k.formatted.includes(search))).map(k=>k.formatted);
+  navigator.clipboard.writeText(list.join('\n'));
+  const btn=event.target;btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='Copy visible',1500);
+};
+window.copyNeg=function(){
+  const all=[...S.negs,...(S.customNegs||[])].map(n=>`-${n}`).join('\n');
+  navigator.clipboard.writeText(all||'(none)');
+  const btn=event.target;btn.textContent='✓ Copied!';setTimeout(()=>btn.textContent='Copy negatives',1500);
+};
+window.exportCSV=function(){
+  const rows=[['Keyword','Base Keyword','Category','Match Type'],...S.keywords.map(k=>[`"${k.formatted}"`,`"${k.kw}"`,k.cat,k.match])];
+  dl('keywords.csv','data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n')));
+};
+window.exportTxt=function(){
+  dl('keywords.txt','data:text/plain;charset=utf-8,'+encodeURIComponent(S.keywords.map(k=>k.formatted).join('\n')));
+};
+function dl(name,href){const a=document.createElement('a');a.href=href;a.download=name;a.click();}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+buildIndustryGrid();
+makeTag('w-loc','i-loc',S.locs,'b');
+makeTag('w-brand','i-brand',S.brands,'o');
+makeTag('w-comp','i-comp',S.comps,'r');
+makeTag('w-custom','i-custom',S.customs,'');
+pillGroup('price-p',S.prices);
+pillGroup('cust-p',S.custs);
+pillGroup('urg-p',S.urgs);
+pillGroup('mode-p',S.modes);
+pillGroup('lang-p',S.langs);
+document.getElementById('match-p').querySelectorAll('.opt-pill').forEach(btn=>{
+  btn.addEventListener('click',()=>{const v=btn.dataset.v;if(S.matchTypes.has(v)){S.matchTypes.delete(v);btn.classList.remove('on');}else{S.matchTypes.add(v);btn.classList.add('on');} });
+});
+buildPatterns();
+buildNegGrid();
+</script>
+</body>
+</html>
